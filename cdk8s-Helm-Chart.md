@@ -6,7 +6,10 @@ It does this by rendering all chart resources into a single values item.
 
 Is used in the same way as the `aws-cdk.aws_eks.HelmChart` resource, but instead of passing in a `chart` or `chart_asset`, pass an instance of `cdk8s.Chart` to the `cdk8s_chart` parameter.
 
-## Examples
+> [!IMPORTANT]
+> The cdk8s chart passed to the construct MUST have a namespace specified in the chart properties. This can be done by passing a string to the `namespace` argument in the `super().__init__()` call for the chart (see [here](https://cdk8s.io/docs/latest/reference/cdk8s/python/#chart))
+
+## Example Usage
 
 ```python
 # Define your custom cdk8s chart
@@ -23,6 +26,4 @@ helm_chart = Cdk8sHelmChart(
 )
 ```
 
-## Notes
 
-- If you have not specified a namespace for your cdk8s chart, you must to this when calling Cdk8sHelmChart or the resources will be deployed in the default namespace
