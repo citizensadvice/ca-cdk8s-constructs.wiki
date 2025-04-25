@@ -10,6 +10,9 @@ Is used in the same way as the `aws-cdk.aws_eks.HelmChart` resource, but instead
 ## Example Usage
 
 ```python
+# Import the class
+from ca_cdk8s_constructs.cdk8s_helm_chart import Cdk8sHelmChart
+
 # Define your custom cdk8s chart
 cdk8s_chart = MyApplicationChart(cdk8s_app, "example-chart")
 
