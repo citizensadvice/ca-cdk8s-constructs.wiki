@@ -9,18 +9,20 @@ Is used in the same way as the `aws-cdk.aws_eks.HelmChart` resource, but instead
 ## Examples
 
 ```python
-# Define your cdk8s app
-cdk8s_app = cdk8s.App()
-
-# Add your custom chart to the cdk8s app
-cdk8s_chart = ApplicationChart(cdk8s_app, "example-chart")
+# Define your custom cdk8s chart
+cdk8s_chart = MyApplicationChart(cdk8s_app, "example-chart")
 
 # Deploy cdk8s chart as a Helm chart to the specified cluster
 helm_chart = Cdk8sHelmChart(
-    self,
-    "example-helm-chart",
-    name="example-application",
-    app_version=image_tag,
-    cdk8s_chart=cdk8s_chart
-    cluster=cluster,
+    self,                          # Reference to the CDK stack/construct
+    "chart-deployment",            # A generic name for the resource within the CDK app
+    name="example-application",    # The name of the Helm release
+    app_version=image_tag,         # Can be anything, but an image tag or has is a good example
+    cdk8s_chart=cdk8s_chart        # The cdk8s chart you want to deploy
+    cluster=cluster,               # The cluster you want to deploy to as a CDK iCluster object
 )
+```
+
+## Notes
+
+- If you have not specified a namespace for your cdk8s chart, you must to this when calling Cdk8sHelmChart or the resources will be deployed in the default namespace
