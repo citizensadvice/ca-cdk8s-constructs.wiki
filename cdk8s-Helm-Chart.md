@@ -1,5 +1,3 @@
-# cdk8s Helm Chart
-
 Bundles a cdk8s chart as a Helm chart and deploys the cdk8s resources as a Helm chart.
 
 It does this by rendering all chart resources into a single values item.
